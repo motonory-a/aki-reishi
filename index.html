@@ -94,6 +94,13 @@
     font-weight:500;font-size:16px;letter-spacing:.12em;border-radius:999px;padding:16px 26px;min-height:58px;max-width:440px;width:100%;transition:background .2s}
   .cta:hover{background:var(--dusty)}
   .cta .ln{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none}
+  .sub-link{display:block;max-width:440px;margin-top:22px;padding:16px 20px 15px;text-decoration:none;background:rgba(255,253,252,.75);position:relative;transition:background .2s}
+  .sub-link::before{content:"";position:absolute;inset:0;padding:1.5px;background:var(--foil);pointer-events:none;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .sub-link:hover{background:var(--white)}
+  .sl-title{display:block;text-wrap:balance;font-family:var(--serif-ja);font-weight:600;font-size:16.5px;letter-spacing:.08em;line-height:1.6}
+  .sl-sub{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:4px 0 8px}
+  .sl-go{display:inline-block;font-size:12.5px;letter-spacing:.12em;border-bottom:1px solid var(--ink);line-height:1.5}
   .cta-note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;letter-spacing:.08em}
 
   /* ---------- sections (誌面) ---------- */
@@ -260,6 +267,11 @@
           公式LINEで鑑定を予約する
         </a>
         <p class="cta-note">日程のご相談もLINEでお気軽にどうぞ</p>
+        <a class="sub-link" href="fasting.html">
+          <span class="sl-title">ファスティングで身体を整え、感覚を開く</span>
+          <span class="sl-sub">公認ファスティングカウンセラーのあきが、健康と魂の両面からお伝えします。</span>
+          <span class="sl-go">詳しく見る</span>
+        </a>
       </div>
     </div>
     </div>
