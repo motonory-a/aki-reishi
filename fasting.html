@@ -481,6 +481,16 @@
   .shine.delay .tw.t2{animation-delay:1.8s}
   @keyframes twinkle{0%,28%{opacity:0;transform:scale(.3) rotate(0)}36%{opacity:1;transform:scale(1.15) rotate(45deg)}46%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){.shine::after,.tw{animation:none;display:none}}
+
+  /* パソコンで押したときのLINE案内(QR) */
+  #lineDialog{border:none;padding:0;background:var(--white);max-width:min(92vw,400px)}
+  #lineDialog::backdrop{background:rgba(74,52,57,.6)}
+  .ld-body{padding:30px 28px 24px;text-align:center}
+  .ld-title{font-family:var(--serif-ja);font-weight:600;font-size:19px;letter-spacing:.1em;margin:0 0 6px}
+  .ld-text{font-size:13px;color:var(--ink-soft);margin:0 0 16px;line-height:1.8}
+  .ld-qr{width:200px;height:200px;margin:0 auto 16px;padding:8px;background:#fff;border:1px solid var(--rose)}
+  .ld-open{display:inline-block;font-size:13px;letter-spacing:.08em;border-bottom:1px solid var(--ink);text-decoration:none;margin-bottom:18px}
+  .ld-close{font:inherit;font-size:13px;background:transparent;border:1px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 26px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -607,6 +617,30 @@
     });
     document.querySelectorAll('main .cta').forEach(function(c){io.observe(c);});
   }
+})();
+</script>
+
+<dialog id="lineDialog" aria-label="公式LINEのご案内">
+  <div class="ld-body">
+    <p class="ld-title">公式LINEのご案内</p>
+    <p class="ld-text">スマホのカメラでQRコードを読み取ると、<br>LINEで友だち追加できます。</p>
+    <img class="ld-qr" src="assets/line_qr.png" alt="公式LINEのQRコード" width="200" height="200">
+    <p style="margin:0"><a class="ld-open" href="https://lin.ee/eno7jO0" target="_blank" rel="noopener">このパソコンでLINEのページを開く</a></p>
+    <button type="button" class="ld-close" id="lineClose">閉じる</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lineDialog');
+  function isPC(){return window.matchMedia('(hover:hover) and (pointer:fine)').matches && window.innerWidth>=900;}
+  document.querySelectorAll('a[href^="https://lin.ee/"]').forEach(function(a){
+    if(a.classList.contains('ld-open'))return;
+    a.addEventListener('click',function(e){
+      if(isPC() && d.showModal){e.preventDefault();d.showModal();}
+    });
+  });
+  document.getElementById('lineClose').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
 })();
 </script>
 </body>
