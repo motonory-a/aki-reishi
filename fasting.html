@@ -465,6 +465,22 @@
   .faq dt:first-child{margin-top:0}
   .faq dd{margin:0;padding:0 0 18px;border-bottom:1px solid var(--rose);font-size:14.5px}
   .back{display:inline-block;margin-top:26px;font-size:13.5px;letter-spacing:.1em;border-bottom:1px solid var(--ink);text-decoration:none}
+
+  /* きらっと光る(予約・ファスティングのボタン) */
+  .shine{position:relative;overflow:hidden;isolation:isolate}
+  .shine::after{content:"";position:absolute;top:-10%;left:-70%;width:45%;height:120%;pointer-events:none;z-index:2;
+    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,248,230,.15) 30%,rgba(255,255,255,.75) 50%,rgba(255,236,200,.15) 70%,rgba(255,255,255,0) 100%);
+    transform:skewX(-22deg);animation:shine-sweep 3.8s ease-in-out infinite}
+  .shine.delay::after{animation-delay:1.3s}
+  @keyframes shine-sweep{0%{left:-70%}38%{left:140%}100%{left:140%}}
+  .tw{position:absolute;width:14px;height:14px;pointer-events:none;z-index:3;opacity:0;animation:twinkle 3.8s ease-in-out infinite}
+  .tw svg{display:block;width:100%;height:100%}
+  .tw.t1{top:7px;right:16px}
+  .tw.t2{bottom:8px;left:18px;width:10px;height:10px;animation-delay:.25s}
+  .shine.delay .tw{animation-delay:1.55s}
+  .shine.delay .tw.t2{animation-delay:1.8s}
+  @keyframes twinkle{0%,28%{opacity:0;transform:scale(.3) rotate(0)}36%{opacity:1;transform:scale(1.15) rotate(45deg)}46%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.shine::after,.tw{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -562,7 +578,7 @@
     <div class="wrap">
       <p class="closing">ファスティングのこと、<br>まずはお話しください。</p>
       <p class="sub">やり方を丁寧にお伝えします</p>
-      <a class="cta" href="https://lin.ee/eno7jO0" id="fasting-cta">公式LINEで相談する</a>
+      <a class="cta shine" href="https://lin.ee/eno7jO0" id="fasting-cta">公式LINEで相談する<span class="tw t1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#fff6dc"/></svg></span><span class="tw t2" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#f3dfa8"/></svg></span></a>
       <p class="note-box" style="margin:28px auto 0;text-align:left">※このページの内容は、あき自身の実感と指導の経験にもとづくものです。効果には個人差があり、病気の治療や予防を目的としたものではありません。体調に不安のある方は、医師や専門家にご相談ください。</p>
       <p><a class="back" href="./">トップページへ戻る</a></p>
     </div>

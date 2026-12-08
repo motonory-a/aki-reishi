@@ -83,10 +83,10 @@
   .price-line .open{margin-left:auto;font-size:12px;letter-spacing:.14em;color:var(--dusty)}
   @media (min-width:860px){
     .cover-inner{grid-template-columns:1fr 1fr;column-gap:56px;padding:20px 22px 70px}
-    .masthead{grid-area:1/1/2/3;font-size:300px}
-    .cover-photo{grid-area:1/2;margin:120px 0 0 auto;width:420px}
-    .tategaki{grid-area:1/2;justify-self:start;margin-left:-34px;font-size:30px}
-    .cover-lines{grid-area:1/1;align-self:end;margin:0 0 10px}
+    .masthead{grid-area:1/1/2/2;font-size:clamp(220px,24vw,300px)}
+    .cover-photo{grid-area:1/2/3/3;margin:110px 0 0 auto;width:420px;align-self:start}
+    .tategaki{grid-area:1/2/3/3;justify-self:start;align-self:end;margin-left:-34px;font-size:30px}
+    .cover-lines{grid-area:2/1;align-self:start;margin:28px 0 10px}
   }
 
   /* ---------- buttons ---------- */
@@ -235,6 +235,24 @@
   .fixed-cta.hide{transform:translateY(110%)}
   .fixed-cta .cta{margin:0 auto;padding:12px 20px;min-height:50px;font-size:15px}
   @media (min-width:900px){.fixed-cta{display:none}body{padding-bottom:0}}
+
+  /* きらっと光る(予約・ファスティングのボタン) */
+  .shine{position:relative;overflow:hidden;isolation:isolate}
+  .shine::after{content:"";position:absolute;top:-10%;left:-70%;width:45%;height:120%;pointer-events:none;z-index:2;
+    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,248,230,.15) 30%,rgba(255,255,255,.75) 50%,rgba(255,236,200,.15) 70%,rgba(255,255,255,0) 100%);
+    transform:skewX(-22deg);animation:shine-sweep 3.8s ease-in-out infinite}
+  .shine.delay::after{animation-delay:1.3s}
+  .sub-link.shine::after{background:linear-gradient(100deg,rgba(201,176,138,0) 0%,rgba(233,212,162,.25) 30%,rgba(245,232,196,.85) 50%,rgba(233,212,162,.25) 70%,rgba(201,176,138,0) 100%)}
+  .sub-link .tw path{fill:#d9bb7a}
+  @keyframes shine-sweep{0%{left:-70%}38%{left:140%}100%{left:140%}}
+  .tw{position:absolute;width:14px;height:14px;pointer-events:none;z-index:3;opacity:0;animation:twinkle 3.8s ease-in-out infinite}
+  .tw svg{display:block;width:100%;height:100%}
+  .tw.t1{top:7px;right:16px}
+  .tw.t2{bottom:8px;left:18px;width:10px;height:10px;animation-delay:.25s}
+  .shine.delay .tw{animation-delay:1.55s}
+  .shine.delay .tw.t2{animation-delay:1.8s}
+  @keyframes twinkle{0%,28%{opacity:0;transform:scale(.3) rotate(0)}36%{opacity:1;transform:scale(1.15) rotate(45deg)}46%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.shine::after,.tw{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -262,13 +280,13 @@
         <span class="open">新規予約受付中</span>
       </div>
       <div>
-        <a class="cta" href="https://lin.ee/eno7jO0">
+        <a class="cta shine" href="https://lin.ee/eno7jO0">
           <span class="ln"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.8-3.4 7.9-5.8C21.3 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8Z"/></svg></span>
-          公式LINEで鑑定を予約する
+          公式LINEで鑑定を予約する<span class="tw t1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#fff6dc"/></svg></span><span class="tw t2" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#f3dfa8"/></svg></span>
         </a>
         <p class="cta-note">日程のご相談もLINEでお気軽にどうぞ</p>
-        <a class="sub-link" href="fasting.html">
-          <span class="sl-title">ファスティングで身体を整え、感覚を開く</span>
+        <a class="sub-link shine delay" href="fasting.html"><span class="tw t1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#fff6dc"/></svg></span><span class="tw t2" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0Q10.9 9.1 20 10Q10.9 10.9 10 20Q9.1 10.9 0 10Q9.1 9.1 10 0Z" fill="#f3dfa8"/></svg></span>
+          <span class="sl-title">ファスティングで身体を整え、<br>感覚を開く</span>
           <span class="sl-sub">公認ファスティングカウンセラーのあきが、健康と魂の両面からお伝えします。</span>
           <span class="sl-go">詳しく見る</span>
         </a>
